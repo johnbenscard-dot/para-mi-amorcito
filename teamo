@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felices Fiestas, mi amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine-dark: #2a0a14;
+      --wine-mid: #4a1224;
+      --rose-dust: #d9a1ad;
+      --cream: #fdf6f0;
+      --gold: #e5b869;
+      --glass: rgba(253, 246, 240, 0.08);
+      --border: rgba(229, 184, 105, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #5b182d 0%, var(--wine-dark) 70%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -30px;
+      color: var(--rose-dust);
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 40px 20px 50px;
+      margin-bottom: 40px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(229, 184, 105, 0.16);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      color: var(--cream);
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #f3dce2;
+      outline: none;
+    }
+
+    section.card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      margin-bottom: 36px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .audio-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .vinyl {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold) 0 14px, #1d080f 15px 40px, #3b1321 41px 55px);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease;
+    }
+
+    .vinyl.playing {
+      animation: spin 6s linear infinite;
+    }
+
+    .vinyl span {
+      font-size: 1.1rem;
+      color: var(--wine-dark);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .audio-caption {
+      font-style: italic;
+      color: #f6e4e8;
+      font-size: 1rem;
+    }
+
+    .audio-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    button, .btn-link {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #6e1f37, #4a1224);
+      color: var(--cream);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover, .btn-link:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #872644, #5c182d);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5b869, #c9943d);
+      color: var(--wine-dark);
+      font-weight: 600;
+      border: none;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #f0c982, #d9a44b);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .audio-status {
+      font-size: 0.85rem;
+      color: var(--rose-dust);
+      min-height: 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 26px;
+      margin-top: 20px;
+    }
+
+    .polaroid {
+      background: var(--cream);
+      color: var(--wine-dark);
+      padding: 14px 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 2; }
+
+    .polaroid media, .polaroid img, .polaroid video {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #2a0a14;
+      cursor: pointer;
+    }
+
+    .polaroid-meta {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .polaroid-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      outline: none;
+    }
+
+    .polaroid-date {
+      font-size: 0.78rem;
+      color: #7c4957;
+      margin: 2px 0 6px;
+      outline: none;
+    }
+
+    .polaroid-note {
+      font-size: 0.86rem;
+      color: #4a1224;
+      outline: none;
+    }
+
+    .envelope-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .envelope-btn {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 20px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #5f192f, #390e1c);
+      border: 2px solid var(--gold);
+      color: var(--cream);
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-btn:hover { transform: scale(1.02); }
+
+    .seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f3d28f, #c48d36);
+      color: var(--wine-dark);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .letter-paper {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      background: var(--cream);
+      color: var(--wine-dark);
+      border-radius: 14px;
+      padding: 32px 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      outline: none;
+    }
+
+    .letter-paper.open {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 4, 9, 0.92);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img, .lightbox video {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 1.8rem;
+      background: transparent;
+      border: none;
+      color: var(--cream);
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Felices Fiestas</div>
+      <h1 id="heroTitle" contenteditable="true">Para ti, mi amor</h1>
+      <p id="heroSubtitle" class="subtitle" contenteditable="true">
+        Gracias por cada sonrisa, cada abrazo y por hacer que cada momento juntos sea inolvidable.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2 class="section-title">Nuestro Audio</h2>
+      <div class="audio-box">
+        <div class="vinyl" id="vinyl"><span>♥</span></div>
+        <p class="audio-caption">“Te amo mi amor, gracias por existir”</p>
+
+        <audio id="bgAudio" src="./audio.mp3" preload="metadata"></audio>
+
+        <div class="audio-controls">
+          <div class="btn-row">
+            <button id="playPauseBtn" class="btn-gold">Reproducir audio</button>
+            <label for="audioFileInput" class="btn-link">Cambiar audio</label>
+            <input type="file" id="audioFileInput" accept="audio/*" hidden />
+          </div>
+          <input type="range" id="seekBar" value="0" min="0" max="100" />
+          <div style="display:flex;align-items:center;gap:10px;justify-content:center;">
+            <span style="font-size:0.85rem;">Volumen</span>
+            <input type="range" id="volumeBar" value="1" min="0" max="1" step="0.05" style="max-width:160px;" />
+          </div>
+          <div class="audio-status" id="audioStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Nuestros Recuerdos</h2>
+      <div class="btn-row" style="margin-bottom: 10px;">
+        <label for="photoInput" class="btn-link">Agregar foto o video</label>
+        <input type="file" id="photoInput" accept="image/*,video/*" multiple hidden />
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Nuestra Carta</h2>
+      <div class="envelope-wrap">
+        <div class="envelope-btn" id="envelopeBtn">
+          <div class="seal">♥</div>
+          <div>Toca aquí para abrir tu carta</div>
+        </div>
+        <div class="letter-paper" id="letterPaper" contenteditable="true">Mi amor,
+
+En estas fiestas quiero recordarte lo feliz que me hace compartir la vida contigo. Gracias por tu cariño, tu fuerza y por cada recuerdo que hemos construido juntos.
+
+Que el próximo año nos traiga más abrazos, más metas cumplidas y muchísimos momentos para seguir guardando en nuestro corazón.
+
+Con todo mi amor,
+Siempre tuyo.</div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="./qr.html" class="btn-link btn-gold">Ver tarjeta con Código QR</a>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <div id="lightboxContent"></div>
+  </div>
+
+  <script>
+    const bg = document.getElementById('floatingBg');
+    const symbols = ['♥', '✦', '•', '❤'];
+    for (let i = 0; i < 24; i++) {
+      const el = document.createElement('span');
+      el.className = 'particle';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (12 + Math.random() * 16) + 'px';
+      el.style.animationDuration = (10 + Math.random() * 12) + 's';
+      el.style.animationDelay = (-Math.random() * 20) + 's';
+      bg.appendChild(el);
+    }
+
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSubtitle = document.getElementById('heroSubtitle');
+    const letterPaper = document.getElementById('letterPaper');
+
+    if (localStorage.getItem('heroTitle')) heroTitle.textContent = localStorage.getItem('heroTitle');
+    if (localStorage.getItem('heroSubtitle')) heroSubtitle.textContent = localStorage.getItem('heroSubtitle');
+    if (localStorage.getItem('letterText')) letterPaper.textContent = localStorage.getItem('letterText');
+
+    heroTitle.addEventListener('input', () => localStorage.setItem('heroTitle', heroTitle.textContent));
+    heroSubtitle.addEventListener('input', () => localStorage.setItem('heroSubtitle', heroSubtitle.textContent));
+    letterPaper.addEventListener('input', () => localStorage.setItem('letterText', letterPaper.textContent));
+
+    document.getElementById('envelopeBtn').addEventListener('click', () => {
+      letterPaper.classList.toggle('open');
+    });
+
+    const audio = document.getElementById('bgAudio');
+    const vinyl = document.getElementById('vinyl');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const seekBar = document.getElementById('seekBar');
+    const volumeBar = document.getElementById('volumeBar');
+    const audioStatus = document.getElementById('audioStatus');
+    const audioFileInput = document.getElementById('audioFileInput');
+
+    playPauseBtn.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          vinyl.classList.add('playing');
+          playPauseBtn.textContent = 'Pausar audio';
+          audioStatus.textContent = '';
+        } catch {
+          audioStatus.textContent = 'No se encontró ./audio.mp3 o el navegador bloqueó el audio.';
+        }
+      } else {
+        audio.pause();
+        vinyl.classList.remove('playing');
+        playPauseBtn.textContent = 'Reproducir audio';
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      vinyl.classList.remove('playing');
+      playPauseBtn.textContent = 'Reproducir audio';
+      seekBar.value = 0;
+    });
+
+    audio.addEventListener('error', () => {
+      audioStatus.textContent = 'Archivo ./audio.mp3 no disponible aún.';
+    });
+
+    seekBar.addEventListener('input', () => {
+      if (audio.duration) {
+        audio.currentTime = (seekBar.value / 100) * audio.duration;
+      }
+    });
+
+    volumeBar.addEventListener('input', () => {
+      audio.volume = volumeBar.value;
+    });
+
+    audioFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      audio.src = URL.createObjectURL(file);
+      audioStatus.textContent = file.name;
+      audio.play().then(() => {
+        vinyl.classList.add('playing');
+        playPauseBtn.textContent = 'Pausar audio';
+      }).catch(() => {});
+    });
+
+    const defaultMemories = [
+      {
+        src: './4964.jpg',
+        type: 'image',
+        title: 'Nosotros',
+        date: 'Recuerdo especial',
+        note: 'Tu sonrisa ilumina todos mis días.'
+      },
+      {
+        src: './4965.jpg',
+        type: 'image',
+        title: 'Nuestra familia',
+        date: 'Momento inolvidable',
+        note: 'Orgullo, amor y unión en una sola foto.'
+      },
+      {
+        src: './4967.mp4',
+        type: 'video',
+        title: 'Un instante juntos',
+        date: 'Video favorito',
+        note: 'Gracias por existir en mi vida.'
+      }
+    ];
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxContent = document.getElementById('lightboxContent');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(item) {
+      lightboxContent.innerHTML = '';
+      if (item.type === 'video') {
+        const v = document.createElement('video');
+        v.src = item.src;
+        v.controls = true;
+        v.autoplay = true;
+        lightboxContent.appendChild(v);
+      } else {
+        const img = document.createElement('img');
+        img.src = item.src;
+        lightboxContent.appendChild(img);
+      }
+      lightbox.classList.add('open');
+    }
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightboxContent.innerHTML = '';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+        lightboxContent.innerHTML = '';
+      }
+    });
+
+    function createPolaroid(item) {
+      const card = document.createElement('div');
+      card.className = 'polaroid';
+
+      let media;
+      if (item.type === 'video') {
+        media = document.createElement('video');
+        media.src = item.src;
+        media.muted = true;
+        media.loop = true;
+        media.autoplay = true;
+        media.playsInline = true;
+      } else {
+        media = document.createElement('img');
+        media.src = item.src;
+        media.alt = item.title;
+      }
+      media.addEventListener('click', () => openLightbox(item));
+
+      const meta = document.createElement('div');
+      meta.className = 'polaroid-meta';
+      meta.innerHTML = `
+        <div class="polaroid-title" contenteditable="true">${item.title}</div>
+        <div class="polaroid-date" contenteditable="true">${item.date}</div>
+        <div class="polaroid-note" contenteditable="true">${item.note}</div>
+      `;
+
+      card.appendChild(media);
+      card.appendChild(meta);
+      galleryGrid.appendChild(card);
+    }
+
+    defaultMemories.forEach(createPolaroid);
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      Array.from(e.target.files).forEach((file) => {
+        const isVideo = file.type.startsWith('video/');
+        createPolaroid({
+          src: URL.createObjectURL(file),
+          type: isVideo ? 'video' : 'image',
+          title: 'Nuevo recuerdo',
+          date: 'Hoy',
+          note: 'Haz clic aquí para escribir una nota.'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
